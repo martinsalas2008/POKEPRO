@@ -66,9 +66,19 @@ public class Juego {
 				Pokepro jugador = elegirInicial(in, catalogo, pokedex);
 				System.out.print("Pulsa enter para empezar tu partida en " + "PUEBLO INFORMATICA ");
 				in.nextLine();
+				
 				char[][] mapaPueblo = cargarMapa(RUTA_PUEBLO);
-				mapaPueblo[FILA_INICIO][COL_INICIO] = CAR_JUGADOR;
-				imprimirMapa(mapaPueblo, jugador.emoji);
+				if (jugarRegion(in, mapaPueblo, jugador, pokedex, catalogo)) {
+					System.out.println("\nAvanzaste a BOSQUE GRANDE");
+					char[][] mapaBosque = cargarMapa(RUTA_BOSQUE);
+					if (jugarRegion(in, mapaBosque, jugador, pokedex, catalogo)) {
+						System.out.println("\nAvanzaste a GIMNASIO LAMARR");
+						char[][] mapaGimnasio = cargarMapa(RUTA_GIMNASIO);
+						jugarRegion(in, mapaGimnasio, jugador, pokedex, catalogo);
+						System.out.println("\n¡Has completado todas las " + "regiones!\n");
+					}
+				}
+			
 			} else if (opcion == OPC_EXPORTAR) {
 				exportarPokedex(pokedex);
 			} else if (opcion == OPC_ABRIR) {
@@ -259,10 +269,102 @@ public class Juego {
 			System.out.println();
 		}
 	}
-}
-
 	
+	public static char leerDireccion(Scanner in) {
+		char dir = CAR_VACIO;
+		boolean valido = false;
+		
+		while(!valido) {
+			System.out.print("Comando: ");
+			String entrada = in.nextLine().trim();
+			if (entrada.length() ==1) {
+				char c = Character.toLowerCase(entrada.charAt(0));
+				if ((c == TECLA_ARRIBA) || (c == TECLA_ABAJO) || (c == TECLA_IZQ) || (c == TECLA_DER)) {
+					dir = c;
+					valido = true;
+				}
+			}
+			if (!valido) {
+				System.out.println("Comando no valido. Usa w, a, s o d");
+			}
+		}
+		return dir;
+	}
+
+	public static boolean jugarRegion(Scanner in, char[][] mapa, Pokepro jug) {
+		int fila = FILA_INICIO;
+		int col = COL_INICIO;
+		char casillaDebajo = mapa[fila][col]; mapa[fila][col] = CAR_JUGADOR;
+		boolean completada = false;
+		
+		while (!completada) {
+			imprimirMapa(mapa, jug.emoji);
+			char dir = leerDireccion(in);
+			int nFila = fila;
+			int nCol = col;
+			
+			if (dir == TECLA_ARRIBA) {
+				nFila--;
+			} else if (dir == TECLA_ABAJO) {
+				nFila++;
+			} else if (dir == TECLA_IZQ) {
+				nCol--;
+			} else if (dir == TECLA_DER) {
+				nCol++;
+			}
+			
+			boolean dentro = (nFila >= 0) && (nFila < mapa.length) && (nCol >= 0) && (nCol < mapa[0].length);
+			if (!dentro || (mapa[nFila][nCol] == CAR_MURO)) {
+				System.out.println("No puedes pasar por ahi. ");
+			} else {
+				mapa[fila][col] = casillaDebajo;
+				fila = nFila;
+				col = nCol;
+				casillaDebajo = mapa[fila][col];
+				mapa[fila][col] = CAR_JUGADOR;
 				
+				boolean enBorde = (fila == 0) || (fila == mapa.length - 1) || (col == 0) || (col == mapa[0].length - 1);
+				if (enBorde && (casillaDebajo == CAR_VACIO)) {
+					completada = true;
+				}
+			}
+		}
+		return completada;
+	}
+	
+	public static boolean leerConfirmacion(Scanner in) {
+		boolean valido = false;
+		boolean respuesta = false;
+		
+		while (!valido) {
+			System.out.print("¿Quieres lanzarle una pokeball? (s/n): ");
+			String entrada = in.nextLine().trim();
+			if (entrada.length() == 1) {
+				char c = Character.toLowerCase(entrada.charAt(0));
+				if (c == RESP_SI) {
+					respuesta = true;
+					valido = true;
+				} else if (c == RESP_NO) {
+					respuesta = false;
+					valido = true;
+				}
+			}
+			if (!valido) {
+				System.out.println("Respuesta no valida. Escribe s o n.");
+			}
+		}
+		return respuesta;
+	}
+	
+	public static void gestionarEncuentro(Scanner in, Pokepro[] pokedex, Pokepro[] catalogo) {
+		if (Math.random() < PROB_APARICION) {
+			int idx = (int9 (Math.random() * NUM_POKEPROS))
+					
+				}
+				}
+			}
+		}
+	}
 		
 	
 
