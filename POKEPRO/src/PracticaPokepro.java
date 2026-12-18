@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
-public class Juego {
+public class PracticaPokepro {
 	
 	private static final int NUM_POKEPROS = 9;
 	private static final int INICIAL_MIN = 1;
@@ -113,6 +113,11 @@ public class Juego {
 	}
 	
 	public static void imprimirMenu(int opcionActual) {
+		for (int i = 0; i < PORTADA.length; i++) {
+			System.out.println(PORTADA[i]);
+		}
+		System.out.println("--------------------");
+		System.out.println("Menu Principal\n");
 		for (int i = 0; i < OPCIONES_MENU.length; i++) {
 			String marca = "o ";
 			if (i == opcionActual) {
@@ -291,7 +296,7 @@ public class Juego {
 		return dir;
 	}
 
-	public static boolean jugarRegion(Scanner in, char[][] mapa, Pokepro jug) {
+	public static boolean jugarRegion(Scanner in, char[][] mapa, Pokepro jug, Pokepro[] pokedex, Pokepro[] catalogo) {
 		int fila = FILA_INICIO;
 		int col = COL_INICIO;
 		char casillaDebajo = mapa[fila][col]; mapa[fila][col] = CAR_JUGADOR;
@@ -326,6 +331,8 @@ public class Juego {
 				boolean enBorde = (fila == 0) || (fila == mapa.length - 1) || (col == 0) || (col == mapa[0].length - 1);
 				if (enBorde && (casillaDebajo == CAR_VACIO)) {
 					completada = true;
+				} else if (casillaDebajo == CAR_CESPED) {
+					gestionarEncuentro(in, pokedex, catalogo);
 				}
 			}
 		}
@@ -358,14 +365,21 @@ public class Juego {
 	
 	public static void gestionarEncuentro(Scanner in, Pokepro[] pokedex, Pokepro[] catalogo) {
 		if (Math.random() < PROB_APARICION) {
-			int idx = (int9 (Math.random() * NUM_POKEPROS))
-					
-				}
+			int idx = (int) (Math.random() * NUM_POKEPROS);
+			Pokepro salvaje = catalogo[idx];
+			System.out.println("\nHa aparecido un " + salvaje.name);
+			System.out.println("SALVAJE " + salvaje.emoji);
+			
+			if (leerConfirmacion(in)) {
+				if (Math.random() < PROB_CAPTURA) {
+					pokedex[salvaje.number] = salvaje;
+					System.out.println("¡Enhorabuena! Lo capturaste.\n");
+				} else {
+					System.out.println("¡Lastima! Se ha escapado.\n");
 				}
 			}
 		}
 	}
-		
-	
+}	
 
 

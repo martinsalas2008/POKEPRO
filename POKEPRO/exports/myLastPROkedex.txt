@@ -7,10 +7,10 @@ Name: Unknown
 Emoji: Unknown
 Type: Unknown
 
-Number: 1
-Name: Verdesaurio
-Emoji: 🦕
-Type: 🌿
+Number: -1
+Name: Unknown
+Emoji: Unknown
+Type: Unknown
 
 Number: 2
 Name: Flamamandra
@@ -22,10 +22,10 @@ Name: Unknown
 Emoji: Unknown
 Type: Unknown
 
-Number: -1
-Name: Unknown
-Emoji: Unknown
-Type: Unknown
+Number: 4
+Name: Gusanopie
+Emoji: 🐛
+Type: 🌿
 
 Number: -1
 Name: Unknown
